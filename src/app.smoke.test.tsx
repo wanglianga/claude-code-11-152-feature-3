@@ -7,6 +7,7 @@ import InspectorPanel from './panels/InspectorPanel';
 import SolvePanel from './panels/SolvePanel';
 import NotebookPanel from './panels/NotebookPanel';
 import BenchmarkPanel from './panels/BenchmarkPanel';
+import DiodePanel from './panels/DiodePanel';
 
 /**
  * 不依赖浏览器的渲染冒烟：把整棵 React 树（含 SVG 画布与四个面板）
@@ -39,8 +40,8 @@ describe('React 工作台渲染冒烟', () => {
     expect(html).toContain('W_V1q');
   });
 
-  it('四个右侧面板均可渲染（含空状态）', () => {
-    for (const Panel of [InspectorPanel, SolvePanel, NotebookPanel, BenchmarkPanel]) {
+  it('五个右侧面板均可渲染（含空状态；二极管页含精确验收值）', () => {
+    for (const Panel of [InspectorPanel, SolvePanel, NotebookPanel, BenchmarkPanel, DiodePanel]) {
       const html = renderToString(
         <WorkbenchProvider>
           <Panel />
@@ -48,6 +49,16 @@ describe('React 工作台渲染冒烟', () => {
       );
       expect(html.length).toBeGreaterThan(200);
     }
+    const diode = renderToString(
+      <WorkbenchProvider>
+        <DiodePanel />
+      </WorkbenchProvider>,
+    );
+    expect(diode).toContain('分段线性二极管工作点');
+    expect(diode).toContain('4/5'); // 单管验收例节点精确电位 0.8V
+    expect(diode).toContain('1/5000'); // 管电流精确值 0.2mA
+    expect(diode).toContain('12 管阶梯扫源'); // 预设按钮名（扫源区在切到该预设后渲染）
+    expect(diode).toContain('操作记录①');
     const nb = renderToString(
       <WorkbenchProvider>
         <NotebookPanel />

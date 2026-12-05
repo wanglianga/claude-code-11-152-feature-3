@@ -403,3 +403,122 @@ input { font-family: inherit; }
   .side-pane { width: 100%; flex: none; height: 70vh; border-left: none; border-top: 1px solid var(--line); }
   .canvas-overlay.top-left { max-width: 70%; }
 }
+
+/* ============ 分段线性二极管工作点页 ============ */
+.tab-diode { font-size: 12px; padding: 11px 4px; white-space: nowrap; }
+.diode-panel { font-size: 12.5px; }
+.diode-panel .panel-section-head h3 { font-size: 13px; }
+.pl-formula {
+  background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 9px 11px;
+  font-size: 12px; line-height: 1.7; margin-bottom: 8px; word-break: break-word;
+}
+.pl-formula code { font-family: var(--mono); color: #7dd3fc; font-size: 12.5px; }
+.pl-formula sub { font-size: 9px; }
+.diode-preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
+.diode-preset-btn { justify-content: flex-start; text-align: left; padding: 7px 9px; font-size: 12px; }
+.diode-preset-desc { margin: 7px 0 0; line-height: 1.55; }
+.btn.tiny-btn { padding: 4px 9px; font-size: 11.5px; }
+.strong { font-weight: 800; }
+.ok-text { color: var(--ok); font-weight: 700; }
+.bad-text { color: var(--bad); font-weight: 700; }
+.error-text { color: var(--bad); font-weight: 700; margin: 6px 0; }
+
+.source-control { margin-bottom: 6px; }
+.source-slider-row { display: flex; align-items: center; gap: 9px; margin-top: 8px; }
+.source-slider-row input[type='range'] { flex: 1; accent-color: var(--primary); }
+
+.diode-svg-wrap { width: 100%; border: 1px solid var(--line); border-radius: 9px; background: #fbfdff; margin: 8px 0 4px; overflow: hidden; }
+.diode-svg-scroll { max-height: 460px; overflow: auto; border: 1px solid var(--line); border-radius: 9px; background: #fbfdff; margin: 8px 0 4px; }
+.diode-svg { display: block; user-select: none; }
+
+.diode-verdict-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 9px; }
+.verdict-cell { border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; background: #f8fafc; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.verdict-label { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+.param-note { margin: 7px 0 0; font-size: 11.5px; color: var(--ok); font-weight: 700; }
+
+.subhead { margin: 12px 0 5px; font-size: 12.5px; color: var(--ink-2); font-weight: 800; }
+.table-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.max-h-180 { max-height: 180px; }
+.max-h-220 { max-height: 220px; }
+.max-h-260 { max-height: 260px; }
+.table-scroll .data-table { margin: 0; min-width: 520px; }
+.table-scroll .data-table thead th { position: sticky; top: 0; background: #f1f5f9; z-index: 1; }
+.table-link { background: none; border: none; padding: 0; color: var(--primary); font: inherit; font-weight: 800; cursor: pointer; text-align: left; }
+.table-link:hover { text-decoration: underline; }
+.table-link-active { color: #fff; background: var(--primary); border-radius: 5px; padding: 1px 6px; }
+.table-link-static { color: var(--ink-2); cursor: default; font-weight: 700; }
+
+/* 参数编辑 */
+.param-table { display: flex; flex-direction: column; gap: 6px; }
+.param-row { display: grid; grid-template-columns: 64px 1fr 1fr; gap: 7px; align-items: center; }
+.param-head-row { color: var(--muted); font-size: 11px; font-weight: 800; }
+.param-name { background: #f1f5f9; border: 1px solid var(--line-strong); border-radius: 7px; padding: 6px 4px; font-family: var(--mono); font-size: 11.5px; font-weight: 800; cursor: pointer; color: var(--ink-2); }
+.param-name.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.param-vf { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.param-vf input[type='range'] { flex: 1; min-width: 40px; accent-color: #b45309; }
+.num-field { position: relative; display: inline-flex; flex: 1; min-width: 0; }
+.num-input { padding: 5px 8px; font-size: 12px; font-family: var(--mono); }
+.input-error { border-color: var(--bad) !important; background: #fff5f5; }
+.num-err { position: absolute; top: 100%; left: 0; z-index: 5; background: var(--bad); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 5px; white-space: nowrap; margin-top: 2px; }
+
+/* 扫源控制 */
+.sweep-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; }
+.sweep-field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 800; color: var(--muted); flex: 1; min-width: 86px; }
+.sweep-field .input { padding: 6px 8px; font-size: 12px; font-family: var(--mono); }
+.sweep-check { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); padding-bottom: 8px; white-space: nowrap; }
+.progress-bar { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 9px; }
+.progress-bar > div { height: 100%; background: linear-gradient(90deg, #1d4ed8, #0ea5e9); transition: width 0.12s linear; }
+.diode-chart { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 9px; background: #fff; margin-top: 6px; }
+.energy-spark { display: block; margin: 6px 0; border: 1px solid #bbf7d0; border-radius: 8px; background: #f0fdf4; }
+.chart-hint { margin: 5px 0 0; line-height: 1.5; }
+.transition-chips { display: flex; flex-wrap: wrap; gap: 5px; max-height: 132px; overflow-y: auto; padding: 2px; }
+.transition-chip { cursor: pointer; font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; }
+.transition-chip:hover { border-color: var(--warn); }
+
+/* 操作记录 */
+.record-list { display: flex; flex-direction: column; gap: 9px; }
+.diode-record { border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; background: #fff; }
+.diode-record[open] { box-shadow: var(--shadow); border-color: #bfdbfe; }
+.diode-record > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; }
+.diode-record > summary::-webkit-details-marker { display: none; }
+.record-title { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.record-load { flex: 0 0 auto; }
+.highlight-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 8px 0; }
+.highlight-cell { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px; background: #f8fafc; }
+.highlight-label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.record-log { margin-top: 7px; gap: 5px; }
+.log-list { gap: 5px; }
+.action-log { max-height: 260px; overflow-y: auto; }
+.log-time { color: var(--muted); margin-right: 4px; }
+.log-ok { color: #14532d; }
+.log-warn { color: #92400e; }
+.log-bad { color: #7f1d1d; }
+.log-info { color: var(--ink-2); }
+
+/* KCL 追踪 */
+.trace-box { display: flex; flex-direction: column; gap: 9px; }
+.trace-def { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; line-height: 1.6; }
+.trace-node { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fcfdff; }
+.trace-node-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.trace-items { display: flex; flex-direction: column; gap: 4px; }
+.trace-item { font-size: 11.5px; color: var(--ink-2); background: #f1f5f9; border-radius: 6px; padding: 4px 8px; line-height: 1.5; }
+.trace-item-selected { background: var(--primary-soft); border: 1px solid #93c5fd; color: #1e3a8a; font-weight: 700; }
+.trace-residual { margin-top: 7px; font-size: 11.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.trace-role { margin: 6px 0 0; line-height: 1.55; }
+
+@media (max-width: 1280px) {
+  .diode-preset-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 扫源记录与当前参数不一致提示 */
+.stale-banner {
+  margin: 9px 0;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid #fcd34d;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.stale-banner b { color: #78350f; }

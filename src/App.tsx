@@ -6,6 +6,7 @@ import InspectorPanel from './panels/InspectorPanel';
 import SolvePanel from './panels/SolvePanel';
 import NotebookPanel from './panels/NotebookPanel';
 import BenchmarkPanel from './panels/BenchmarkPanel';
+import DiodePanel from './panels/DiodePanel';
 
 const TOOLS: { tool: Tool; label: string; title: string; color?: string }[] = [
   { tool: 'select', label: '选择/拖动', title: '选择、拖动元件与导线，Delete 删除' },
@@ -103,6 +104,9 @@ function Shell() {
             <button className={`tab ${wb.tab === 'solve' ? 'active' : ''}`} onClick={() => wb.setTab('solve')}>
               求解报告
             </button>
+            <button className={`tab tab-diode ${wb.tab === 'diode' ? 'active' : ''}`} onClick={() => wb.setTab('diode')}>
+              二极管工作点
+            </button>
             <button className={`tab ${wb.tab === 'notebook' ? 'active' : ''}`} onClick={() => wb.setTab('notebook')}>
               实验簿
             </button>
@@ -113,6 +117,7 @@ function Shell() {
           <div className="tab-content">
             {wb.tab === 'inspect' && <InspectorPanel />}
             {wb.tab === 'solve' && <SolvePanel />}
+            {wb.tab === 'diode' && <DiodePanel />}
             {wb.tab === 'notebook' && <NotebookPanel />}
             {wb.tab === 'bench' && <BenchmarkPanel />}
           </div>
